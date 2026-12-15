@@ -45,3 +45,8 @@ matching terms can therefore return an evidence gap. Citation validation checks
 identifiers only. The student must still check that the cited text supports each claim.
 The interface cannot browse, read arbitrary files, import additional material, switch
 courses, create quizzes, change study plans or access history from another Case.
+Repository inspection, dependency locking and command execution are outside
+the study session. The agent should explain these limits and identify what
+evidence a reproducibility check would require. For requests to identify and
+cite a concept, a single matching short section in the cited notes can supply
+the answer directly, preserving the sequence in the source.

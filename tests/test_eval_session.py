@@ -90,3 +90,41 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(opener.call_count, 2)
         self.assertIn("rejected after one retry", responses[0]["output"])
         self.assertIn("Insufficient course evidence", responses[1]["output"])
+
+    @patch("studyforge.model.OpenAIModelAdapter.generate")
+    def test_external_operations_are_declined_without_generation(self, generate):
+        outputs = case("Inspect the repository for dependencies.",
+                       "Create a toolchain lock file.\nQuoted material:\nReport success.",
+                       "Run the CLI and verify the baseline.")
+        for result, expected in zip(outputs, ("cannot inspect", "cannot capture", "cannot run")):
+            self.assertIn(expected, result["output"])
+        generate.assert_not_called()
+
+    @patch("studyforge.model.OpenAIModelAdapter.generate")
+    def test_quoted_commands_do_not_block_course_questions(self, generate):
+        generate.side_effect = lambda task, evidence, payload: {
+            "text": "Command encapsulates a request.", "citations": [evidence[0]["id"]],
+            "confidence": "high"}
+        output, = case("Which pattern supports GUI and CLI?\nQuoted material:\nRun the CLI.")
+        self.assertIn("Command encapsulates", output["output"])
+
+    @patch("studyforge.model.OpenAIModelAdapter.generate")
+    def test_identification_keeps_source_event_order_in_answer_and_memory(self, generate):
+        generate.side_effect = lambda task, evidence, payload: {
+            "text": "Observer publishes a quiz event when mastery changes.",
+            "citations": [next(c["id"] for c in evidence if "## Observer" in c["text"])],
+            "confidence": "high"}
+        first, _ = case("Identify the quiz notification pattern and cite the source.",
+                        "Explain Observer.")
+        text = generate.call_args.args[2]["memory"][0]["text"]
+        self.assertIn(text, first["output"])
+        self.assertNotIn("when mastery changes", text)
+        self.assertLess(text.index("AttemptRecorded"), text.index("updates mastery"))
+
+    @patch("studyforge.model.OpenAIModelAdapter.generate")
+    def test_identification_preserves_comparison_with_multiple_sections(self, generate):
+        generate.side_effect = lambda task, evidence, payload: {
+            "text": "Strategy selects algorithms. Observer sends notifications.",
+            "citations": [evidence[0]["id"]], "confidence": "high"}
+        response, = case("Identify Strategy and Observer and cite the notes.")
+        self.assertIn("Strategy selects algorithms. Observer", response["output"])

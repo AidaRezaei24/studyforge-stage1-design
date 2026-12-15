@@ -200,6 +200,24 @@ class GroundedAnswerStrategy(SummaryStrategy):
         result = super().validate(result, evidence, payload)
         if result.get("confidence") not in {"low", "medium", "high"}:
             raise LearningError("Answer confidence must be low, medium, or high.")
+        # For source identification, answer from the identified section itself.
+        # A fluent restatement can accidentally endorse a false premise.
+        question = payload.get("question", "")
+        if (re.search(r"\bidentify\b", question, re.I)
+                and re.search(r"\b(?:cite|quote)\b", question, re.I)
+                and result["confidence"] != "low"):
+            sections = set()
+            for chunk in evidence:
+                if chunk["id"] not in result["citations"]:
+                    continue
+                for title, body in re.findall(r"(?m)^#{2,6} +(.+)\n([^#]+?)(?=^#|\Z)", chunk["text"]):
+                    passage = " ".join(body.split())
+                    if (passage.endswith((".", "!", "?")) and len(passage) <= 800
+                            and re.search(r"\b" + re.escape(title.strip()) + r"\b", result["text"], re.I)):
+                        sections.add((title.strip(), passage))
+            if len(sections) == 1:
+                title, passage = sections.pop()
+                result["text"] = f"{title}\n{passage}"
         return result
 
 
