@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 from studyforge.cli import main, parser, request_from_args
 from studyforge.core import SQLiteRepository, StudyAgentFacade, StudyController
@@ -92,19 +93,44 @@ class WorkflowTests(unittest.TestCase):
         progress = invoke(["progress", *scope])
         self.assertEqual(progress["topics"][0]["sample_size"], 4)
         self.assertEqual(progress["topics"][0]["mastery"], .45)
-        reminders = invoke(["reminder", "--plan-id", plan["id"], "--confirm"])
+        calendar = Path(self.temp.name) / "study.ics"
+        schedule = ["reminder", "--plan-id", plan["id"], "--export-path", str(calendar)]
+        preview = invoke(schedule)
+        self.assertEqual(preview["status"], "confirmation_required")
+        self.assertFalse(calendar.exists())
+        self.assertEqual(self.repo.list("reminder", course), [])
+        reminders = invoke([*schedule, "--confirm"])
+        self.assertEqual(reminders["status"], "confirmed")
         self.assertEqual(len(reminders["reminders"]), 2)
+        self.assertEqual(calendar.read_text().count("BEGIN:VEVENT"), 2)
+        self.assertEqual([item["id"] for item in preview["reminders"]],
+                         [item["id"] for item in reminders["reminders"]])
+        invoke([*schedule, "--confirm"])
+        self.assertEqual(len(self.repo.list("reminder", course)), 2)
         session = invoke(["session", *scope, "--goal", "Observer", "--minutes", "10"])
-        invoke(["session-action", "--session-id", session["id"], "pause"])
-        invoke(["session-action", "--session-id", session["id"], "resume"])
-        for _ in range(3):
-            session = invoke(["session-action", "--session-id", session["id"], "advance"])
+        action = ["session-action", "--session-id", session["id"]]
+        invoke([*action, "pause"])
+        invoke([*action, "resume"])
+        learned = invoke([*action, "advance"])
+        with patch.object(self.model, "generate", side_effect=ModelError("Interrupted")):
+            interrupted = invoke([*action, "advance"])
+        self.assertEqual(interrupted["state"], "paused")
+        self.assertEqual(interrupted["resume_state"], "practice")
+        self.assertEqual(interrupted["results"], learned["results"])
+        self.assertEqual(self.repo.get(session["id"], "session"), interrupted)
+        self.assertEqual(invoke([*action, "resume"])["state"], "practice")
+        retried = invoke([*action, "advance"])
+        self.assertNotIn("error", retried)
+        self.assertEqual(retried["results"][:1], learned["results"])
+        session = invoke([*action, "advance"])
         self.assertEqual(session["state"], "completed")
         self.assertEqual([s["step"] for s in session["results"]], ["learn", "practice", "review"])
         for artifact in [summary, answer, graph, deck, quiz, adaptation["practice"]]:
             allowed = {e["id"] for e in artifact["evidence"]}
             rows = artifact.get("cards", artifact.get("items", artifact.get("nodes", [artifact])))
-            self.assertTrue(all(set(row["citations"]) <= allowed for row in rows))
+            for row in rows + artifact.get("edges", []):
+                self.assertTrue(row["citations"])
+                self.assertLessEqual(set(row["citations"]), allowed)
             self.assertTrue(all(e["location"].startswith("patterns.md") for e in artifact["evidence"]))
         return course, material, session, attempt
 
@@ -120,6 +146,31 @@ class WorkflowTests(unittest.TestCase):
 
     def test_cli_full_feature_journey_and_reopen(self):
         self.assert_reopened(self.journey(self.cli))
+
+    def test_each_content_strategy_rejects_unresolved_citations_before_saving(self):
+        course = self.controller.handle("course_create", name="Citation validation")["id"]
+        self.controller.handle("import_materials", course=course, paths=[str(self.material)])
+        generate = self.model.generate
+        for action, kind, collection, params in [
+            ("summarize", "summary", None, {}),
+            ("ask", "conversation", None, {"question": "Explain Observer"}),
+            ("concepts", "graph", "nodes", {}),
+            ("concepts", "graph", "edges", {}),
+            ("flashcards", "deck", "cards", {"count": 2}),
+            ("quiz", "quiz", "items", {"count": 2}),
+        ]:
+            def invalid(task, evidence, payload):
+                result = generate(task, evidence, payload)
+                row = result[collection][-1] if collection else result
+                row["citations"] = ["unknown:1"]
+                return result
+
+            with self.subTest(action=action, collection=collection):
+                with patch.object(self.model, "generate", side_effect=invalid) as provider:
+                    with self.assertRaisesRegex(LearningError, "unresolved citations"):
+                        self.controller.handle(action, course=course, **params)
+                    self.assertEqual(provider.call_count, 2)
+                self.assertEqual(self.repo.list(kind, course), [])
 
     def test_cli_short_daily_plan_uses_requested_session_length(self):
         course = self.cli(["course", "create", "Short daily sessions"])["id"]
