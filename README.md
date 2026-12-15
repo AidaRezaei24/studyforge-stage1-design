@@ -5,6 +5,20 @@ explanations, practice, plans, and checkpointed study sessions. The browser GUI
 and CLI share the same controller and services. Course data is stored in SQLite;
 only retrieved excerpts and necessary learning context are sent to the LLM.
 
+## EECS 3311 submission
+
+| Stage | Report and supporting evidence |
+| --- | --- |
+| 1 · Design | [Revised design report](StudyForge_Stage1_Project_Design_Report.pdf) · [Originally graded PDF](https://github.com/AidaRezaei24/studyforge-stage1-design/blob/ee6d35a/StudyForge_Stage1_Project_Design_Report.pdf) |
+| 2 · Implementation | [Implementation report](stage2-report.pdf) · [All 12 video segments](docs/demonstrations.md) · [Feature mapping](docs/feature-map.md) |
+| 3 · Validation | [Testing report](stage3-report.pdf) · [Ten official KUMA Cases and local replays](docs/stage3/README.md) · [Automated tests](tests/) |
+
+The revised Stage 1 report expands Figures 2A–2C on printed pages 11a–13c.
+The remaining pages keep their original numbering. These figures show the
+proposed design. The [implementation architecture](docs/architecture.md)
+explains how the Python application consolidates commands, states and storage.
+Stage 3 uses a Java 17 launcher for this application.
+
 ## Set up
 
 Requires Python 3.11+ with `pip` and an internet connection for AI generation.
