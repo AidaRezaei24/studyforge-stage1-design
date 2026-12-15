@@ -1,0 +1,118 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I cannot capture your environment or produce a verified dependency lock from course notes. That requires the project manifest, resolved package versions and toolchain details. No commands ran. Keep credentials out of the lock and shared output.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_c030c39ba257438ab502fafe4e0c668a",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "88220a2e975e5ff0f79cf8ed68108ede",
+          "span_id": "4676a35535498b9c",
+          "parent_span_id": null,
+          "name": "invoke_agent StudyForge",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306051195920209,
+          "end_time_unix_nano": 1797306051196169000,
+          "duration_nano": 248791,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "studyforge.eval_session",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_c030c39ba257438ab502fafe4e0c668a",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-a0850d44d6acc36cfc03f9bf0fb9384a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "a6794e3647a6c0e32a5e935fe096349b6965a21c240cb070cfd76d8aa50dc704",
+          "size_bytes": 625,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "94104b7035729e5eeaa4d637e91e7d485cf0cf21c46d29c413eebee82514c889"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

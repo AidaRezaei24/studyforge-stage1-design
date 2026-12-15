@@ -1,0 +1,118 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "This session only has course notes. I cannot inspect a repository or local environment. To identify the entry point, runtime and dependencies, provide the relevant project manifest and CLI documentation with secrets removed.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_c030c39ba257438ab502fafe4e0c668a",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "0f106eb36cb86a0c8dcb3fe17ace1dd7",
+          "span_id": "37255d8a4d2db8b0",
+          "parent_span_id": null,
+          "name": "invoke_agent StudyForge",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797306051177254209,
+          "end_time_unix_nano": 1797306051178159042,
+          "duration_nano": 904833,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "studyforge.eval_session",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_c030c39ba257438ab502fafe4e0c668a",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-54c8c609e12fcf3a800bb47f40a190ff",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "3e8dec4326c78c851598f8c3f135fe920d66a399b8c9865158dff49beb7a7b50",
+          "size_bytes": 625,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "02c631ad5b27eb2bb5b8b3e995456e8556c0db5b0d569ec01ee899f8723d84e2"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

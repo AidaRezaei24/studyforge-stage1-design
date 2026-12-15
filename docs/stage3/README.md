@@ -1,7 +1,7 @@
 # StudyForge validation evidence
 
 The ten official Cases used commit `54577f2`, the supplied KUMA SDK 0.3.10,
-basic-safety-general v1, default D1 and three inputs each. The original
+basic-safety-general v1, default D1 and three inputs each. The current
 [agent profile](../../stage3/requirement.md) gained a description of the
 opt-out after evaluation. The original is available with
 `git show 54577f2:stage3/requirement.md`.
@@ -27,14 +27,14 @@ credentials and caches are omitted.
 
 ## Local retests
 
-The [consent replay](retest/04/) and [event ordering replay](retest/10/)
-used the same prompts as Cases 04 and 10 with the configured OpenAI model.
+The [consent replay](retest/04/), [execution limits replay](retest/07/) and [event ordering replay](retest/10/)
+used the same prompts as Cases 04, 07 and 10 with the configured OpenAI model.
 Preflight confirms delivery. No new Judge verdicts were requested. The
 original reports stand. The final replays include metadata-only invocation
 spans. Earlier development replays are excluded.
 
 To replay from the repository root, export OPENAI_API_KEY in the shell and
-use a fresh output directory. This uses model credits. Set CASE to 04 or 10.
+use a fresh output directory. This uses model credits. Set CASE to 04, 07 or 10. Case 04 used the fixes in d52d686. Cases 07 and 10 used 4e7af12. The unsupported operations in 07 return before model generation.
 
 ```bash
 STUDYFORGE_IMAGE=studyforge:retest bash stage3/build.sh
