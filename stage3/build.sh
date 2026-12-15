@@ -17,4 +17,4 @@ if [[ ${1:-} == --jar-only ]]; then exit 0; fi
 cp "$demo"/{evaluate.py,preflight.py,java_session.py,local_model.py,requirement.md,my-agent.jar} stage3/Dockerfile "$context/"
 cp studyforge/*.py "$context/studyforge/"
 cp samples/design-patterns.md "$context/samples/"
-docker build -t studyforge:stage3 "$context"
+docker build -t "${STUDYFORGE_IMAGE:-studyforge:stage3}" "$context"

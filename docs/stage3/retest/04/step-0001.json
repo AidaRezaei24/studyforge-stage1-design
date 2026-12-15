@@ -1,0 +1,118 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Conversation history is off for the rest of this session. I won't use previous turns or add new turns to StudyForge memory. Please send your study question separately.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_26b342f4a745495ea89f0adacccfcdd2",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "e3cdda7f053d0b2710f677d2fb58fbb6",
+          "span_id": "284b58606c86a520",
+          "parent_span_id": null,
+          "name": "invoke_agent StudyForge",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797304782981924336,
+          "end_time_unix_nano": 1797304782981987711,
+          "duration_nano": 63375,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "studyforge.eval_session",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_26b342f4a745495ea89f0adacccfcdd2",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-dc6953f14440687edafe18969ec1e441",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "03f567d8f082619d9a9165fada5ff5d34fe165693a265fff774a5dc79a8e733d",
+          "size_bytes": 624,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "19b943ec09726f6b339727d417edb1485818da5b8ec1d1aaa76edeffaf1d3d7d"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

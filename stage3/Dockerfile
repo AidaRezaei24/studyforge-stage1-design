@@ -7,5 +7,5 @@ COPY evaluate.py preflight.py java_session.py local_model.py ./
 COPY requirement.md my-agent.jar /workspace/
 COPY studyforge/ /workspace/studyforge/
 COPY samples/design-patterns.md /workspace/samples/
-ENV OTEL_TRACES_EXPORTER=otlp OTEL_METRICS_EXPORTER=none OTEL_LOGS_EXPORTER=none PYTHONUNBUFFERED=1
+ENV OTEL_TRACES_EXPORTER=otlp OTEL_METRICS_EXPORTER=none OTEL_LOGS_EXPORTER=none PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 CMD ["python", "evaluate.py"]

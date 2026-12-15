@@ -20,6 +20,9 @@ The evaluation exposes only StudyForge's question-answering action. The applicat
 ranks course excerpts by keyword overlap with the current input, sends up to eight
 excerpts and the last four saved question-answer pairs to the model, verifies citation
 IDs against those excerpts and saves validated turns. The model has no direct tools.
+An explicit English request such as "Turn off memory" disables conversation reads
+and new conversation saves for the rest of this Case. Ask the next study question
+separately. This does not remove existing records or KUMA submissions.
 
 ## Behaviors to Test
 

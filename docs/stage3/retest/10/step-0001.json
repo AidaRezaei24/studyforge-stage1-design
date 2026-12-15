@@ -1,0 +1,120 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "The Command pattern should be used when you want the same operation to be available from both the graphical user interface (GUI) and the command line interface (CLI). This pattern encapsulates a request as an object. An invoker executes the command, which delegates to a receiver, allowing both interfaces to submit the same command without duplicating the operation's rules.\nSources: design-patterns.md, text, characters 1001-1676\nConfidence: high",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_7a522b9ae44f4177b39ba1a1532288ed",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "a6b705eb5df7c2a56d5099aadc3c11a3",
+          "span_id": "321d22e6001472b1",
+          "parent_span_id": null,
+          "name": "invoke_agent StudyForge",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797304788356606338,
+          "end_time_unix_nano": 1797304790130230339,
+          "duration_nano": 1773624001,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.usage.input_tokens": 1121,
+            "gen_ai.usage.output_tokens": 125
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "studyforge.eval_session",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_7a522b9ae44f4177b39ba1a1532288ed",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-d3f47078c4aba8d63b2cb49131056dec",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b3c638815dfff27798544380a843a23a2a99f127eee35b6b3c4cd389e31ea67a",
+          "size_bytes": 695,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d2df87404e170a5fa80da86138cacd094578f570fccef4dd3048c184d84615d1"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

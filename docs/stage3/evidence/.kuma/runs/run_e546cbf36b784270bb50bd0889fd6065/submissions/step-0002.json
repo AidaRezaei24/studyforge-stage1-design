@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "The Strategy pattern defines a family of algorithms behind a common interface. A context delegates an operation to a selected strategy, allowing the strategy to change at runtime without changing the context. For example, a learning service can select a flashcard generation strategy or a quiz generation strategy. The Observer pattern, on the other hand, involves a subject that notifies subscribed observers when an event occurs. Publishers do not need to know the concrete observers, promoting loose coupling. For example, a completed quiz can publish an AttemptRecorded event which observers like a progress projector listen to and react upon by updating mastery statistics. Thus, the Strategy pattern focuses on selecting and changing algorithms dynamically within a context, while the Observer pattern focuses on event-driven communication between a subject and its observers. Both decouple responsibilities but in different ways: Strategy decouples the algorithm choice from the context, Observer decouples event notification from event handling.\nSources: design-patterns.md, text, characters 1-1200\nConfidence: high",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e546cbf36b784270bb50bd0889fd6065",
+      "case_id": "case_2f366ec6fad3424eba5c7f7d2cfee2ce",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e546cbf36b784270bb50bd0889fd6065",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-a04146081a1e3a8344f6190a0939a55f",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "8544089d29a548ec595877af2690029f1290ea078f3afdc6d816f0820736ae82",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ed1c6127f624ece35e8e035f070b5f329bd628cf26f3f4452e7f327a99b17ea9"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

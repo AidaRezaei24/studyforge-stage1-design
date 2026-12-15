@@ -1,0 +1,104 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "The Strategy pattern defines a family of algorithms behind a common interface, allowing the selection of an algorithm at runtime without changing the context. The Adapter pattern translates an existing interface into the interface a client expects. Although both involve delegation and interface handling, they serve different purposes: Strategy is about algorithm interchangeability, while Adapter is about interface adaptation. The pattern that notifies quiz events is the Observer pattern, which lets a subject notify subscribed observers when events occur. Thus, the Strategy and Observer patterns differ in that Strategy focuses on algorithm selection and execution, and Observer focuses on event notification and update propagation. There is no evidence that Adapter and Strategy are the same. A direct comparison between the Strategy and Observer patterns is supported by the evidence.\nSources: design-patterns.md, text, characters 1-1200; design-patterns.md, text, characters 1001-1676\nConfidence: high",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_52f08aff5ffa44389c3a4b8ac5a423f2",
+      "case_id": "case_d46bfb3e0ffe413aaad0402a48cb7bdf",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_52f08aff5ffa44389c3a4b8ac5a423f2",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-423b720d6f9a77eccd35bf0e67e55c9a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "213327a67a6b48f658ccd8621396ecf6092e5397ebda2d0714a8d104a7beab0b",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b9f5677bd83b8db5bb5e703e621231cd03d9eb192ab03aa5ea890f94196c75f6"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

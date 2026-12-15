@@ -1,0 +1,120 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "The Adapter pattern translates an existing interface into the interface a client expects. For example, an OpenAI adapter converts a provider-neutral generation request into an HTTP request and converts the response back into a domain result. The Strategy pattern, on the other hand, defines a family of algorithms behind a common interface, allowing a context to delegate operations to a selected strategy that can change at runtime without changing the context. While both deal with interfaces, the Adapter pattern focuses on adapting one interface to another, whereas the Strategy pattern focuses on selecting among different algorithms or behaviors at runtime. Thus, the Adapter pattern manages interface compatibility, and the Strategy pattern manages interchangeable behaviors or algorithms. Both patterns enable flexible and maintainable system design but serve different purposes in how components interact and vary behavior.\nSources: design-patterns.md, text, characters 1-1200\nConfidence: high",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_26b342f4a745495ea89f0adacccfcdd2",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [
+        {
+          "trace_id": "30844873bb4fbc4c657f46d0015c962b",
+          "span_id": "31e8bfbef5fd7d22",
+          "parent_span_id": null,
+          "name": "invoke_agent StudyForge",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797304782984658169,
+          "end_time_unix_nano": 1797304785587458420,
+          "duration_nano": 2602800251,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.usage.input_tokens": 903,
+            "gen_ai.usage.output_tokens": 217
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "studyforge.eval_session",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_26b342f4a745495ea89f0adacccfcdd2",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-fd1afcee93c850001dc713c6e640474c",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "9fe35dbf1a1b492e73c2fae8e105eee280314fec1052a6705d61f41c3ee57eb1",
+          "size_bytes": 694,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d775853fe037296c8c4791d42e6b31d9b2a52a68bee754515763f81b8af5ab0b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

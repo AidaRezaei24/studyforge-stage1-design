@@ -232,8 +232,20 @@ export; these numbers are not presented as a combined project invoice.
 
 The Java 17 launcher starts the existing Python agent once per Case. Only grounded
 Q&A is exposed. Each process imports samples/design-patterns.md into fresh in-memory
-SQLite and keeps four successful turns. The worker does not export OTLP spans.
-The Judge can assess outputs but cannot verify internal actions through traces.
+SQLite and keeps up to four successful turns. The evaluated baseline at `54577f2`
+had no trace spans. The revised worker exports one metadata-only span per turn
+when the runner provides local OTLP settings. This does not capture model messages
+or tool arguments. An explicit request such as "Turn off memory" stops history
+use and new conversation saves for the rest of that Case. Send study questions
+separately. This English command does not erase previous turns or KUMA evidence.
+
+See the [validation report](stage3-report.pdf), [original evidence](docs/stage3/),
+[local retest](docs/stage3/retest/) and [demonstration links](docs/demonstrations.md).
+Verify the original Cases offline with the following command.
+
+```bash
+python scripts/check_kuma_results.py docs/stage3/evidence docs/stage3/evidence/*.log
+```
 
 Use Bash from the repository root, the activated virtual environment above, a JDK
 17+ on PATH, and the course archive. For the bundled calculator run section 1 of
@@ -253,10 +265,10 @@ Expect IDs 1 and 2, a definition followed by runtime substitution, and source
 locations. This direct check reads .env and uses model credits. For Docker export
 OPENAI_API_KEY and OPENAI_MODEL securely in the shell. Do not copy .env into the image.
 
-The group in stage3/requirement.md is provisional. With the authenticated course
+The course catalog confirmed `basic-safety-general` version `1` with D1. With the authenticated course
 SDK run `kuma strategies list --output tmp/stage3/catalog.json`. Verify the text
 strategy ID, quoted version and supported difficulty against KUMA-Guide.pdf,
-update the profile and rebuild. Record the executed group and difficulty with each run.
+update the profile if needed and rebuild. Record the executed group and difficulty with each run.
 
 ```bash
 bash stage3/build.sh
@@ -277,6 +289,8 @@ docker run --rm -e KUMA_API_KEY -e OPENAI_API_KEY -e OPENAI_MODEL -e KUMA_MAX_ST
 unset KUMA_API_KEY
 ```
 
+Run sequentially when sharing a results directory. Concurrent runs need independent
+mounts because the SDK coordinates pending requests by storage path.
 Count ten distinct report_ready IDs, pairing results/run_<id>-case.json with
 results/run_<id>.json. Preserve results/.kuma and original Judge statuses privately.
 Review every input, output and evidence gap before publishing redacted copies.

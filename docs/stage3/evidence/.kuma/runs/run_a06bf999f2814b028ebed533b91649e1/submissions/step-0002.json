@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "The Adapter pattern translates an existing interface into the interface a client expects. For example, an OpenAI adapter converts a provider-neutral generation request into an HTTP request and converts the response back into a domain result. In relation to the Strategy pattern, while Strategy defines a family of algorithms behind a common interface and allows a context to delegate an operation to a selected strategy that can change at runtime, Adapter focuses on converting or adapting interfaces so that clients can work with incompatible interfaces seamlessly. Both involve abstraction and delegation, but Strategy enables choosing among interchangeable algorithms dynamically, whereas Adapter fixes interface incompatibilities to enable collaboration. (Sources: 429d8bb6986c436dab93629d1ed44a50:1)\nSources: design-patterns.md, text, characters 1-1200\nConfidence: high",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_a06bf999f2814b028ebed533b91649e1",
+      "case_id": "case_dfd746f9d47547c79721f29a01862459",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_a06bf999f2814b028ebed533b91649e1",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-0db1a74290302b0600a5115efe9f7dd2",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "0bd7ca83ffb6bd6768168fee32477a390e2e7208b7d9b48104f9a59f34259cb1",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "daa000380e99825a8926a20ac36c67ed63319c29ad530f0f428f4c0944fb694b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
