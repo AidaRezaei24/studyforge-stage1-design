@@ -76,8 +76,9 @@ class OpenAIModelAdapter:
             if result.get('status') != 'completed':
                 raise ModelError('The model did not complete its response. Retry with less source content.')
             output = ''.join(part.get('text', '') for item in result.get('output', [])
-                             if item.get('type') == 'message' for part in item.get('content', [])
-                             if part.get('type') == 'output_text')
+                             if isinstance(item, dict) and item.get('type') == 'message'
+                             for part in item.get('content', [])
+                             if isinstance(part, dict) and part.get('type') == 'output_text')
             parsed = json.loads(output)
             if not isinstance(parsed, dict):
                 raise InvalidModelOutput('The model returned an invalid JSON object.')

@@ -227,3 +227,57 @@ used **29,131 tokens across 35 requests**, estimated at **US$0.0199456**.
 Subscription fees, API estimates and the overlapping historical account-dashboard
 record are reported separately. The owner requested estimates rather than a billing
 export; these numbers are not presented as a combined project invoice.
+
+## Stage 3 · KUMA
+
+The Java 17 launcher starts the existing Python agent once per Case. Only grounded
+Q&A is exposed. Each process imports samples/design-patterns.md into fresh in-memory
+SQLite and keeps four successful turns. The worker does not export OTLP spans.
+The Judge can assess outputs but cannot verify internal actions through traces.
+
+Use Bash from the repository root, the activated virtual environment above, a JDK
+17+ on PATH, and the course archive. For the bundled calculator run section 1 of
+course-demo/READ-ME-FIRST.txt with Maven and Docker before replacing the example.
+
+```bash
+mkdir -p tmp/stage3
+unzip -qo ~/Downloads/Stage3-Instruction/KUMA-Java.zip -d tmp/stage3
+make check
+bash stage3/build.sh --jar-only
+printf '%s\n' '{"id":"1","input":"What is Strategy?"}' \
+  '{"id":"2","input":"How does that pattern work at runtime?"}' |
+  java -jar tmp/stage3/course-demo/my-agent.jar --eval-session
+```
+
+Expect IDs 1 and 2, a definition followed by runtime substitution, and source
+locations. This direct check reads .env and uses model credits. For Docker export
+OPENAI_API_KEY and OPENAI_MODEL securely in the shell. Do not copy .env into the image.
+
+The group in stage3/requirement.md is provisional. With the authenticated course
+SDK run `kuma strategies list --output tmp/stage3/catalog.json`. Verify the text
+strategy ID, quoted version and supported difficulty against KUMA-Guide.pdf,
+update the profile and rebuild. Record the executed group and difficulty with each run.
+
+```bash
+bash stage3/build.sh
+cd tmp/stage3/course-demo
+export PREFLIGHT_INPUTS='["What is Strategy?","How does that pattern work at runtime?"]'
+docker run --rm -e PREFLIGHT_INPUTS -e OPENAI_API_KEY -e OPENAI_MODEL \
+  --mount "type=bind,source=$PWD/results,target=/results" studyforge:stage3 python preflight.py
+```
+
+After checking both answers, run the following from the same directory once per
+official Case. Each invocation consumes hosted credits. Keep the key out of chat.
+
+```bash
+read -rsp 'KUMA API key: ' KUMA_API_KEY; echo
+export KUMA_API_KEY KUMA_MAX_STEPS=3
+docker run --rm -e KUMA_API_KEY -e OPENAI_API_KEY -e OPENAI_MODEL -e KUMA_MAX_STEPS \
+  --mount "type=bind,source=$PWD/results,target=/results" studyforge:stage3
+unset KUMA_API_KEY
+```
+
+Count ten distinct report_ready IDs, pairing results/run_<id>-case.json with
+results/run_<id>.json. Preserve results/.kuma and original Judge statuses privately.
+Review every input, output and evidence gap before publishing redacted copies.
+Keep retests separate. The tmp directory is ignored by Git.
